@@ -1,0 +1,73 @@
+<div class="register-page-container">
+  <div class="register-card">
+    <h2>Create Your Account</h2>
+    <p class="register-subtitle">It's quick and easy</p>
+
+    <form [formGroup]="registroForm" (ngSubmit)="handleRegister()" class="register-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">First Name (*)</label>
+          <input type="text" id="nombre" formControlName="nombre" placeholder="Victor Manuel">
+          <div *ngIf="nombre?.invalid && nombre?.touched" class="error-message">
+            <small *ngIf="nombre?.errors?.['required']">First name is required.</small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="apellido">Last Name (*)</label>
+          <input type="text" id="apellido" formControlName="apellido" placeholder="Vidal">
+          <div *ngIf="apellido?.invalid && apellido?.touched" class="error-message">
+            <small *ngIf="apellido?.errors?.['required']">Last name is required.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address (*)</label>
+        <input type="email" id="email" formControlName="email" placeholder="example@example.com">
+        <div *ngIf="email?.invalid && email?.touched" class="error-message">
+          <small *ngIf="email?.errors?.['required']">Email is required.</small>
+          <small *ngIf="email?.errors?.['email']">Invalid email format.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Phone (Optional)</label>
+        <input type="tel" id="telefono" formControlName="telefono" placeholder="+54 117060-0000">
+      </div>
+
+      <div formGroupName="passwordGroup" class="form-row">
+        <div class="form-group">
+          <label for="password">Password (*)</label>
+          <input type="password" id="password" formControlName="password" placeholder="********">
+          <div *ngIf="password?.invalid && password?.touched" class="error-message">
+            <small *ngIf="password?.errors?.['required']">Password is required.</small>
+            <small *ngIf="password?.errors?.['minlength'] || password?.errors?.['maxlength']">Must be between 6 and 10
+              characters.</small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password (*)</label>
+          <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="********">
+          <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="error-message">
+            <small *ngIf="confirmPassword?.errors?.['required']">You must confirm the password.</small>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="passwordGroup?.errors?.['passwordMismatch'] && confirmPassword?.touched" class="error-message">
+        <small>Passwords do not match.</small>
+      </div>
+
+      <button type="submit" [disabled]="loading || registroForm.invalid" class="register-button">
+        {{ loading ? 'Registering...' : 'Register' }}
+      </button>
+    </form>
+
+    <div class="register-links">
+      <p>
+        Already have an account?
+        <a (click)="irALogin()" style="cursor: pointer;">Log In</a>
+      </p>
+    </div>
+  </div>
+</div>

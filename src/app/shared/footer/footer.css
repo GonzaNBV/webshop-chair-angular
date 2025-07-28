@@ -1,0 +1,118 @@
+footer {
+    background-color: #000;
+    color: #fff;
+    padding: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-title {
+    text-align: justify;
+    margin-bottom: 40px;
+}
+
+.footer-title h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-title p {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 25px;
+}
+
+.logo-container {
+    text-align: center;
+    margin: 60px;
+}
+
+.logo-img {
+    width: 150px;
+    height: auto;
+}
+
+.line {
+    width: 100%;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 50px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 100px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+    text-align: left;
+}
+
+.footer-column h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-buttons li {
+    margin-bottom: 20px;
+}
+
+.footer-buttons button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 0;
+    font-size: 14px;
+    transition: all 300ms ease;
+    text-align: left;
+    width: auto;
+}
+
+.footer-buttons button:hover {
+    font-weight: 700;
+    transition: all 300ms ease;
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.footer-buttons i {
+    font-size: 24px;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .footer-columns {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-column {
+        text-align: left;
+    }
+}

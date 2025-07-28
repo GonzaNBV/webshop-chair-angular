@@ -1,0 +1,262 @@
+.home-page-container {
+    margin: 0;
+    padding: 0;
+}
+
+.publicity-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 660px;
+    cursor: pointer;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-carousel {
+    margin-top: 60px;
+}
+
+.carousel-image-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-image-container.visible {
+    opacity: 1;
+}
+
+.carousel-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 50px;
+    z-index: 2;
+}
+
+.indicator {
+    width: 150px;
+    height: 6px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.indicator.active {
+    background-color: white;
+}
+
+.catalog-section {
+    max-width: 1600px;
+    margin: 200px auto;
+    padding: 10px;
+}
+
+.status-message {
+    text-align: center;
+    font-size: 19px;
+    padding: 32px;
+}
+
+.status-message.error {
+    color: #dc3545;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.product-card {
+    display: block;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.product-image-container {
+    width: 100%;
+}
+
+.product-image-container img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 10px;
+    text-align: center;
+}
+
+.price-container {
+    margin-bottom: 8px;
+}
+
+.current-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.old-price {
+    font-size: 16px;
+    padding: 15px;
+    color: #999999;
+    text-decoration: line-through;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000000;
+    margin: 2px;
+}
+
+.details-button {
+    padding: 10px;
+    text-align: center;
+    width: 350px;
+    height: 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #93918F;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 300ms ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-decoration: none;
+    line-height: 18px;
+}
+
+.details-button:hover {
+    background-color: #333333;
+}
+
+.filter-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px;
+    margin-top: 60px;
+}
+
+.filter-buttons-container button {
+    padding: 12px 32px;
+    border: none;
+    background-color: transparent;
+    font-size: 16px;
+    color: #333333;
+    cursor: pointer;
+}
+
+.filter-buttons-container button.active {
+    font-weight: 900;
+}
+
+.promo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    color: white;
+    padding: 32px;
+    text-align: center;
+}
+
+.promo-text h3 {
+    font-size: 24px;
+    margin: 0 0 16px 0;
+}
+
+.promo-text p {
+    margin: 0 0 24px 0;
+}
+
+.details-button-promo {
+    padding: 10px 50px;
+    text-align: center;
+    border: none;
+    border-radius: 28px;
+    background-color: #ffffff;
+    color: rgb(95, 95, 95);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.details-button-promo:hover {
+    background-color: #333333;
+    color: white;
+}
+
+.filtered-product-section {
+    display: flex;
+    justify-content: center;
+    padding: 64px 32px;
+    min-height: 500px;
+}
+
+.filtered-product-section .product-card {
+    max-width: 400px;
+    width: 100%;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-buttons-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "titulo": "Oslo Chair",
+    "categoria": "Indoor Chairs | Premium",
+    "miniDescripcion": "Elegance and comfort in Paraiso wood.",
+    "precioActual": 217690,
+    "precioAnterior": 272112,
+    "descripcionCompleta": "Designed with elegance and comfort, the Oslo Chair combines noble materials and ergonomic design to offer a high-level user experience.",
+    "caracteristicas": ["Premium Quality", "Structure: Paraiso Wood", "Backrest: Phenolic Wood"],
+    "medidas": { "Alto Total": "82 cm", "Ancho": "43 cm", "Profundidad": "40 cm" },
+    "imagenPublica": "/assets/imagenes/sillas/sillas/oslo/publico-oslo.png",
+    "imagenes": [
+      "/assets/imagenes/sillas/sillas/oslo/0-oslo.png",
+      "/assets/imagenes/sillas/sillas/oslo/1-oslo.png",
+      "/assets/imagenes/sillas/sillas/oslo/2-oslo.png",
+      "/assets/imagenes/sillas/sillas/oslo/3-oslo.png"
+    ]
+  },
+  {
+    "id": 2,
+    "titulo": "Mussi Chair",
+    "categoria": "Upholstered Chairs | Modern Interior",
+    "miniDescripcion": "Enveloping comfort and contemporary style.",
+    "precioActual": 49990,
+    "precioAnterior": 62487,
+    "descripcionCompleta": "The Mussi Chair is a small armchair that combines comfort and modern design. Its robust black iron structure supports a generous seat upholstered in eco-leather.",
+    "caracteristicas": ["Armchair upholstered in eco-leather", "Black iron structure", "Enveloping design"],
+    "medidas": { "Alto Total": "79 cm", "Ancho": "60 cm", "Profundidad": "45 cm" },
+    "imagenPublica": "/assets/imagenes/sillas/sillas/mussi/publico-mussi.png",
+    "imagenes": [
+      "/assets/imagenes/sillas/sillas/mussi/0-mussi.png",
+      "/assets/imagenes/sillas/sillas/mussi/1-mussi.png",
+      "/assets/imagenes/sillas/sillas/mussi/2-mussi.png",
+      "/assets/imagenes/sillas/sillas/mussi/3-mussi.png"
+    ]
+  },
+  {
+    "id": 3,
+    "titulo": "Eames Capitoné Chair",
+    "categoria": "Designer Chairs | Interior",
+    "miniDescripcion": "The classic Eames with a touch of sophistication.",
+    "precioActual": 69990,
+    "precioAnterior": 87500,
+    "descripcionCompleta": "A classic elevated to the next level. The Eames Capitoné Chair combines modern design with the sophisticated detail of capitonné in eco-leather.",
+    "caracteristicas": ["Seat: Reinforced Polypropylene", "Upholstery: Eco-leather with capitonné", "Legs: Solid Beech Wood"],
+    "medidas": { "Alto Total": "82 cm", "Ancho Asiento": "46 cm", "Altura Asiento": "47 cm" },
+    "imagenPublica": "/assets/imagenes/sillas/sillas/eames-capitone/publico-eames.png",
+    "imagenes": [
+      "/assets/imagenes/sillas/sillas/eames-capitone/0-eames.png",
+      "/assets/imagenes/sillas/sillas/eames-capitone/1-eames.png",
+      "/assets/imagenes/sillas/sillas/eames-capitone/2-eames.png",
+      "/assets/imagenes/sillas/sillas/eames-capitone/3-eames.png"
+    ]
+  },
+  {
+    "id": 4,
+    "titulo": "Río Chair",
+    "categoria": "Versatile Chairs | Indoor and Outdoor",
+    "miniDescripcion": "Functionality and design in polypropylene.",
+    "precioActual": 39990,
+    "precioAnterior": 75000,
+    "descripcionCompleta": "Functionality and design united in a single piece. The Río Chair is constructed from reinforced polypropylene, making it durable and ergonomic.",
+    "caracteristicas": ["Monocoque polypropylene", "Ergonomic design", "Suitable for indoor and outdoor use"],
+    "medidas": { "Altura Total": "80 cm", "Ancho Asiento": "39 cm", "Profundidad Asiento": "43 cm" },
+    "imagenPublica": "/assets/imagenes/sillas/sillas/rio/publico-rio.png",
+    "imagenes": [
+      "/assets/imagenes/sillas/sillas/rio/0-rio.png",
+      "/assets/imagenes/sillas/sillas/rio/1-rio.png",
+      "/assets/imagenes/sillas/sillas/rio/2-rio.png",
+      "/assets/imagenes/sillas/sillas/rio/3-rio.png"
+    ]
+  }
+]
