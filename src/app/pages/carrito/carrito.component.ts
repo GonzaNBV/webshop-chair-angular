@@ -1,38 +1,33 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { CarritoService } from '../../services/carrito.service';
 
 @Component({
   selector: 'app-carrito',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe, RouterLink],
+  imports: [CommonModule, RouterLink, CurrencyPipe],
   templateUrl: './carrito.component.html',
   styleUrls: ['./carrito.component.css']
 })
 export class CarritoComponent {
-  carritoService = inject(CarritoService);
-  private router = inject(Router);
+  constructor(private carritoService: CarritoService) {}
 
-  totalCarrito = computed(() => 
-    this.carritoService.carritoItems().reduce((acc, item) => acc + (item.precioActual * item.quantity), 0)
-  );
-
-  actualizarCantidad(id: number, nuevaCantidad: number): void {
-    this.carritoService.actualizarCantidad(id, nuevaCantidad);
+  obtenerItems() {
+    return this.carritoService.obtenerItems();
   }
 
-  eliminarItem(id: number): void {
+  obtenerTotal() {
+    return this.carritoService.obtenerTotal();
+  }
+
+  eliminarProducto(id: number): void {
     this.carritoService.eliminarDelCarrito(id);
   }
 
   limpiarCarrito(): void {
-    if (confirm('Are you sure you want to empty the cart?')) {
-      this.carritoService.limpiarCarrito();
+    if (confirm('¿Estás seguro de que deseas vaciar el carrito?')) {
+      this.carritoService.limpiar();
     }
-  }
-
-  irAlCheckout(): void {
-    this.router.navigate(['/checkout']);
   }
 }

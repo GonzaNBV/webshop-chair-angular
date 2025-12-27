@@ -1,69 +1,34 @@
 <div class="home-page-container">
-    <section class="publicity-carousel" (click)="siguienteImagenPublicidad()">
-        <div *ngFor="let imgSrc of imagenesPublicidad; let i = index" class="carousel-image-container" [class.visible]="i === publicidadIndex">
-            <img [src]="imgSrc" [alt]="'Advertisement ' + (i + 1)">
-        </div>
-        <div class="carousel-indicators">
-            <div *ngFor="let _ of imagenesPublicidad; let i = index" class="indicator" [class.active]="i === publicidadIndex" (click)="$event.stopPropagation(); selectImagenPublicidad(i)"></div>
-        </div>
-    </section>
-
     <section class="catalog-section">
-        <h1 style="text-align: left;">Sit differently. Live beautifully.</h1>
-        <div *ngIf="loading" class="status-message">Loading catalog...</div>
-        <div *ngIf="error" class="status-message error">{{ error }}</div>
-        <div *ngIf="!loading && !error" class="product-grid">
-            <div *ngFor="let producto of todosLosProductos" class="product-card">
+        <h1>Catálogo de Productos</h1>
+        <div class="product-grid">
+            <div *ngFor="let producto of productos" class="product-card">
                 <div class="product-image-container">
                     <img [src]="producto.imagenes[0]" [alt]="producto.titulo">
                 </div>
                 <div class="product-info">
-                    <div class="price-container">
-                        <span class="current-price">{{ producto.precioActual | currency:'ARS':'symbol-narrow':'1.0-0' }}</span>
-                        <span class="old-price">{{ producto.precioAnterior | currency:'ARS':'symbol-narrow':'1.0-0' }}</span>
-                    </div>
                     <h3 class="product-title">{{ producto.titulo }}</h3>
-                    <a class="details-button" [routerLink]="['/producto', producto.id]">See Details</a>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <p class="product-description">{{ producto.miniDescripcion }}</p>
+                    
+                    <div class="price-container">
+                        <span class="old-price">
+                            {{ producto.precioAnterior | currency:'ARS':'symbol-narrow':'1.0-0' }}
+                        </span>
+                        <span class="current-price">
+                            {{ producto.precioActual | currency:'ARS':'symbol-narrow':'1.0-0' }}
+                        </span>
+                        <span class="discount-badge">
+                            -{{ obtenerDescuento(producto.precioActual, producto.precioAnterior) }}%
+                        </span>
+                    </div>
 
-    <section class="publicity-carousel product-carousel" (click)="siguienteImagenProducto()">
-        <div *ngFor="let producto of todosLosProductos; let i = index" class="carousel-image-container" [class.visible]="i === productoCarouselIndex">
-            <img [src]="producto.imagenPublica" [alt]="producto.titulo">
-            <div class="promo-overlay">
-                <div class="promo-text">
-                    <h3>{{ producto.titulo }}</h3>
-                    <p>{{ producto.miniDescripcion }}</p>
-                    <a class="details-button-promo" [routerLink]="['/producto', producto.id]">See Details</a>
+                    <button 
+                        (click)="agregarAlCarrito(producto)" 
+                        class="add-to-cart-button"
+                        [class.added]="productoAgregado === producto.id">
+                        {{ productoAgregado === producto.id ? '✓ Agregado' : 'Agregar al Carrito' }}
+                    </button>
                 </div>
-            </div>
-        </div>
-        <div class="carousel-indicators">
-            <div *ngFor="let _ of todosLosProductos; let i = index" class="indicator" [class.active]="i === productoCarouselIndex" (click)="$event.stopPropagation(); selectImagenProducto(i)"></div>
-        </div>
-    </section>
-
-    <div class="filter-buttons-container">
-        <button (click)="seleccionarCategoria('premium')" [class.active]="categoriaActiva() === 'premium'">|  Premium  |</button>
-        <button (click)="seleccionarCategoria('tapizadas')" [class.active]="categoriaActiva() === 'tapizadas'">|  Upholstered  |</button>
-        <button (click)="seleccionarCategoria('diseño')" [class.active]="categoriaActiva() === 'diseño'">|  Design  |</button>
-        <button (click)="seleccionarCategoria('versátiles')" [class.active]="categoriaActiva() === 'versátiles'">|  Versatile  |</button>
-    </div>
-
-    <section id="seccion-filtrada" class="filtered-product-section">
-        <div *ngIf="productoFiltrado() as producto" class="product-card">
-            <div class="product-image-container">
-                <img [src]="producto.imagenes[0]" [alt]="producto.titulo">
-            </div>
-            <div class="product-info">
-                <div class="price-container">
-                    <span class="current-price">{{ producto.precioActual | currency:'ARS':'symbol-narrow':'1.0-0' }}</span>
-                    <span class="old-price">{{ producto.precioAnterior | currency:'ARS':'symbol-narrow':'1.0-0' }}</span>
-                </div>
-                <h3 class="product-title">{{ producto.titulo }}</h3>
-                <a class="details-button" [routerLink]="['/producto', producto.id]">See Details</a>
             </div>
         </div>
     </section>

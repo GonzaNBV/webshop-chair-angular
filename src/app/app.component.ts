@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
-import { ModalWrapperComponent } from './shared/modal-wrapper/modal-wrapper.component';
+import { ProductoService } from './services/producto.service';
+import { CarritoService } from './services/carrito.service';
 
 @Component({
   selector: 'app-root',
@@ -10,10 +11,20 @@ import { ModalWrapperComponent } from './shared/modal-wrapper/modal-wrapper.comp
   imports: [
     RouterOutlet,
     HeaderComponent,
-    FooterComponent,
-    ModalWrapperComponent
+    FooterComponent
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent { }
+export class AppComponent implements OnInit { 
+  productos: any[] = [];
+
+  constructor(
+    private productoService: ProductoService,
+    private carritoService: CarritoService
+  ) {}
+
+  ngOnInit(): void {
+    this.productos = this.productoService.getProductos();
+  }
+}

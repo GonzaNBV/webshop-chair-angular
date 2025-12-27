@@ -1,59 +1,99 @@
-# TiendaSillas
+WEBSHOP CHAIR - TIENDA DE SILLAS
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.4.
+DESCRIPCIÓN DEL PROYECTO
 
-## Development server
+Este proyecto fue desarrollado como parte del curso de Angular – Módulo 1.
+La aplicación fue creada utilizando Angular CLI, respetando la estructura
+estándar del framework Angular.
 
-To start a local development server, run:
+El objetivo principal del proyecto es comprender el funcionamiento básico
+de Angular y su evolución hacia el uso de servicios y pipes, manteniendo
+una estructura clara y ordenada.
 
-```bash
+El proyecto representa una tienda simple de sillas con un catálogo de
+productos y un carrito básico, conservando un diseño visual completo
+con header y footer.
+
+
+TAREAS:
+
+El proyecto cumple con las consignas de dos trabajos prácticos del curso.
+
+TRABAJO PRÁCTICO 1 – MÓDULO 1 – UNIDAD 1: CONOCIENDO ANGULAR
+
+- Creación de un proyecto Angular utilizando Angular CLI.
+- Comprensión de la estructura básica del framework.
+- Uso de componentes y vistas.
+- Uso de interpolación para mostrar datos en la plantilla.
+- Uso de la carpeta assets para recursos externos.
+
+TRABAJO PRÁCTICO 2 – MÓDULO 1 – UNIDAD 3: ANGULAR INTERMEDIO – SERVICIOS Y PIPES
+
+- Implementación de servicios para centralizar la lógica de datos.
+- Uso de inyección de dependencias tradicional.
+- Uso de pipes estándar como currency y date.
+- Creación de un pipe personalizado llamado descuento.
+- Uso de directivas estructurales como ngIf y ngFor.
+
+
+FUNCIONALIDADES PRINCIPALES
+
+- Visualización de un catálogo de productos.
+- Agregado de productos al carrito.
+- Visualización de los productos agregados al carrito.
+- Eliminación de productos del carrito.
+- Aplicación de pipes para el formateo de precios.
+- Aplicación de descuentos mediante un pipe personalizado.
+
+El carrito se maneja de forma simple en memoria, sin persistencia ni lógica
+compleja, ya que el objetivo del proyecto es académico.
+
+
+ESTRUCTURA DEL PROYECTO
+
+src
+ └─ app
+    ├─ pages
+    │  ├─ home (catálogo de productos)
+    │  └─ carrito (vista del carrito)
+    ├─ services (servicios de productos y carrito)
+    ├─ pipes (pipe personalizado de descuento)
+    ├─ interfaces (interfaces de datos)
+    ├─ shared (header y footer)
+    └─ app.component (componente principal)
+
+assets
+ ├─ data (archivo JSON de productos)
+ └─ imagenes (imágenes del proyecto)
+
+styles.css (estilos globales)
+
+
+INSTALACIÓN Y EJECUCIÓN
+
+1. Clonar el repositorio
+git clone URL_DEL_REPOSITORIO
+cd webshop-chair
+
+2. Instalar dependencias
+npm install
+
+3. Ejecutar la aplicación
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+4. Abrir en el navegador
+http://localhost:4200
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+AUTOR
 
-```bash
-ng generate component component-name
-```
+Nombre: Gonzalo Vidal
+Curso: Angular – Módulo 1
+Unidades: Unidad 1 y Unidad 3
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
+OBSERVACIONES
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Este proyecto fue desarrollado con fines educativos.
+No se utilizaron patrones avanzados ni librerías externas,
+respetando las consignas académicas del curso.

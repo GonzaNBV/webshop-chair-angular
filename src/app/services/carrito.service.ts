@@ -1,48 +1,24 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Producto } from '../interfaces/producto.interface';
 
 export interface CarritoItem extends Producto {
-  quantity: number;
+  cantidad: number;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class CarritoService {
-  carritoItems = signal<CarritoItem[]>([]);
-  totalItems = signal<number>(0);
-
-  constructor() {
-    this.loadCartFromStorage();
-    effect(() => {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('carrito', JSON.stringify(this.carritoItems()));
-      }
-      this.totalItems.set(
-        this.carritoItems().reduce((total, item) => total + item.quantity, 0)
-      );
-    });
-  }
-
-  private loadCartFromStorage(): void {
-    if (typeof localStorage !== 'undefined') {
-      const carritoGuardado = localStorage.getItem('carrito');
-      if (carritoGuardado) {
-        this.carritoItems.set(JSON.parse(carritoGuardado));
-      }
-    }
-  }
+  private carritoItems: CarritoItem[] = [];
 
   agregarAlCarrito(producto: Producto, cantidad: number): void {
-    const itemsActuales = this.carritoItems();
-    const itemExistente = itemsActuales.find(item => item.id === producto.id);
+    const itemExistente = this.carritoItems.find(item => item.id === producto.id);
 
     if (itemExistente) {
-      itemExistente.quantity += cantidad;
-      this.carritoItems.set([...itemsActuales]);
+      itemExistente.cantidad += cantidad;
     } else {
-      const nuevoItem: CarritoItem = { ...producto, quantity: cantidad };
-      this.carritoItems.set([...itemsActuales, nuevoItem]);
+      const nuevoItem: CarritoItem = { ...producto, cantidad: cantidad };
+      this.carritoItems.push(nuevoItem);
     }
   }
 
@@ -51,18 +27,28 @@ export class CarritoService {
       this.eliminarDelCarrito(productoId);
       return;
     }
-    this.carritoItems.update(items =>
-      items.map(item =>
-        item.id === productoId ? { ...item, quantity: nuevaCantidad } : item
-      )
-    );
+    const item = this.carritoItems.find(item => item.id === productoId);
+    if (item) {
+      item.cantidad = nuevaCantidad;
+    }
   }
 
   eliminarDelCarrito(productoId: number): void {
-    this.carritoItems.update(items => items.filter(item => item.id !== productoId));
+    const index = this.carritoItems.findIndex(item => item.id === productoId);
+    if (index > -1) {
+      this.carritoItems.splice(index, 1);
+    }
   }
 
-  limpiarCarrito(): void {
-    this.carritoItems.set([]);
+  limpiar(): void {
+    this.carritoItems = [];
+  }
+
+  obtenerItems(): CarritoItem[] {
+    return this.carritoItems;
+  }
+
+  obtenerTotal(): number {
+    return this.carritoItems.reduce((total, item) => total + item.precioActual * item.cantidad, 0);
   }
 }

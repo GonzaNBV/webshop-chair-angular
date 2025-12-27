@@ -7,25 +7,16 @@
     | The chair that fits you
   </a>
   <nav class="main-nav">
-    <a routerLink="/">Home</a>
-    <a (click)="abrirModal('contacto')" style="cursor: pointer;">Contact</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Catálogo
+    </a>
   </nav>
   <nav class="user-nav">
-    <a routerLink="/carrito" class="cart-link">
+    <a routerLink="/carrito" routerLinkActive="active" class="cart-link">
       <i class="bi bi-cart2"></i>
-      <span *ngIf="carritoService.totalItems() > 0" class="cart-count">
-        {{ carritoService.totalItems() }}
+      <span *ngIf="obtenerCantidadItems() > 0" class="cart-count">
+        {{ obtenerCantidadItems() }}
       </span>
     </a>
-    <ng-container *ngIf="!isLoggedIn(); else loggedInLinks">
-      <a (click)="abrirModal('login')" class="login-link" style="cursor: pointer;">
-        <i class="bi bi-person"></i>
-      </a>
-    </ng-container>
-    <ng-template #loggedInLinks>
-      <a *ngIf="isAdmin()" routerLink="/admin" class="admin-link" style="cursor: pointer;">
-        <i class="bi bi-person-gear"></i>
-      </a>
-    </ng-template>
   </nav>
 </header>
